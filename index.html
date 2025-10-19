@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Layout Grid + Flex</title>
+<style>
+  :root{
+    /* Larghezza colonne laterali più grandi */
+    --sidebar-w: 260px;          /* prima era ~180px */
+    --header-h: 120px;
+    --footer-h: 120px;
+
+    --border: 1px solid #333;
+    --bg: #fff;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: #f7f7f7; }
+
+  /* --- GRIGLIA ESTERNA --- */
+  .layout{
+    display: grid;
+    /* Centro leggermente ristretto con minmax più contenuto */
+    grid-template-columns: var(--sidebar-w) minmax(520px, 1fr) var(--sidebar-w);
+    height: 100vh;
+    background: var(--bg);
+  }
+
+  /* Colonna sinistra (Menu / 3 AD) */
+  .left{
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    border-right: var(--border);
+  }
+
+  /* Colonna destra (1 AD / Aside / 2 AD) con Aside e 2 AD più grandi */
+  .right{
+    display: grid;
+    grid-template-rows: 0.8fr 1.25fr 1.25fr; /* 1 AD più piccolo, Aside e 2 AD più alti */
+    border-left: var(--border);
+  }
+
+  /* Colonna centrale: header / (contenuto vuoto) / footer */
+  .center{
+    display: grid;
+    grid-template-rows: var(--header-h) 1fr var(--footer-h);
+    min-width: 0;
+  }
+
+  /* Pannelli centrati con Flex */
+  .panel{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: var(--border);
+    background: var(--bg);
+  }
+
+  .left .panel:not(:last-child),
+  .right .panel:not(:last-child){
+    border-bottom: var(--border);
+  }
+
+  header.panel{ border-bottom: var(--border); }
+  footer.panel{
+    border-top: var(--border);
+    border-bottom: 0;
+  }
+
+  /* Area contenuto: vuota, scrollabile, con bordi */
+  .content{
+    border-left: var(--border);
+    border-right: var(--border);
+    overflow: auto;
+    /* niente testo dentro */
+  }
+
+  /* Responsive: nascondi laterali sotto 900px (opzionale) */
+  @media (max-width: 900px){
+    .layout{ grid-template-columns: 1fr; }
+    .left, .right{ display: none; }
+    .center .content{ border-left: 0; border-right: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- Colonna sinistra -->
+    <aside class="left">
+      <div class="panel">Menù</div>
+      <div class="panel">3 AD</div>
+    </aside>
+
+    <!-- Colonna centrale -->
+    <main class="center">
+      <header class="panel">Header</header>
+      <section class="content" aria-label="Contenuto"></section> <!-- Vuoto -->
+      <footer class="panel">Footer</footer>
+    </main>
+
+    <!-- Colonna destra -->
+    <aside class="right">
+      <div class="panel">1 AD</div>
+      <div class="panel">Aside</div>
+      <div class="panel">2 AD</div>
+    </aside>
+  </div>
+
+</body>
+</html>
